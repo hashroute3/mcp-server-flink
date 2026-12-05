@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hashroute3/mcp-server-flink",
+  "title": "Flink",
+  "description": "Diagnose Apache Flink jobs via the REST API and run read-only SQL via the SQL Gateway",
+  "repository": {
+    "url": "https://github.com/hashroute3/mcp-server-flink",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "mcp-server-flink",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FLINK_REST_URL",
+          "description": "URL of the Flink JobManager REST API, e.g. http://localhost:8081",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "FLINK_SQL_GATEWAY_URL",
+          "description": "URL of the Flink SQL Gateway; the SQL tools are off without it",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "FLINK_USERNAME",
+          "description": "Basic auth user name for Flink",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "FLINK_PASSWORD",
+          "description": "Basic auth password for Flink",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FLINK_TOKEN",
+          "description": "Bearer token for Flink",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FLINK_MCP_ALLOW_WRITE",
+          "description": "Set to true to register job control tools and allow any SQL statement",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}
