@@ -157,3 +157,24 @@ async def test_gateway_requests(gateway: respx.MockRouter) -> None:
     await gw.heartbeat("s1")
     await gw.close_session("s1")
     assert (await gw.info())["version"] == "1.20.5"
+
+
+async def test_backpressure_waits_for_statistics(
+    rest: respx.MockRouter, client: FlinkRestClient
+) -> None:
+    pages = iter([{"status": "deprecated"}, {"status": "ok", "backpressureLevel": "ok"}])
+    route = rest.get(f"/jobs/{MISSING_JOB}/vertices/{MISSING_JOB}/backpressure").mock(
+        side_effect=lambda _: httpx.Response(200, json=next(pages))
+    )
+    out = await client.backpressure(MISSING_JOB, MISSING_JOB, delay=0)
+    assert out["backpressureLevel"] == "ok"
+    assert route.call_count == 2
+
+
+async def test_backpressure_gives_up(rest: respx.MockRouter, client: FlinkRestClient) -> None:
+    route = rest.get(f"/jobs/{MISSING_JOB}/vertices/{MISSING_JOB}/backpressure").respond(
+        json={"status": "deprecated"}
+    )
+    out = await client.backpressure(MISSING_JOB, MISSING_JOB, attempts=3, delay=0)
+    assert out == {"status": "deprecated"}
+    assert route.call_count == 3

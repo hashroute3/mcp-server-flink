@@ -287,6 +287,8 @@ def summarize_backpressure(vertex: dict[str, Any], data: dict[str, Any]) -> dict
     busy = [number(s.get("busyRatio")) for s in subtasks]
     idle = [number(s.get("idleRatio")) for s in subtasks]
     level = data.get("backpressureLevel") or data.get("backpressure-level")
+    if data.get("status") == "deprecated":
+        level = None  # statistics are still being collected
     out = {
         "vertex_id": vertex.get("id"),
         "name": truncate(vertex.get("name"), MAX_NAME),

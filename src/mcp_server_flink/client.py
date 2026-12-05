@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import re
 from typing import Any
 from urllib.parse import quote
@@ -205,8 +206,21 @@ class FlinkRestClient(_BaseClient):
     async def checkpoint_config(self, job_id: str) -> dict[str, Any]:
         return await self.get(f"/jobs/{job_id}/checkpoints/config")
 
-    async def backpressure(self, job_id: str, vertex_id: str) -> dict[str, Any]:
-        return await self.get(f"/jobs/{job_id}/vertices/{vertex_id}/backpressure")
+    async def backpressure(
+        self, job_id: str, vertex_id: str, attempts: int = 6, delay: float = 0.5
+    ) -> dict[str, Any]:
+        """Backpressure statistics of one vertex.
+
+        The first request for a vertex only starts collecting statistics and
+        answers ``{"status": "deprecated"}``; ask again until they arrive.
+        """
+        data: dict[str, Any] = {}
+        for attempt in range(attempts):
+            data = await self.get(f"/jobs/{job_id}/vertices/{vertex_id}/backpressure")
+            if data.get("status") != "deprecated" or attempt == attempts - 1:
+                break
+            await asyncio.sleep(delay)
+        return data
 
     async def watermarks(self, job_id: str, vertex_id: str) -> list[dict[str, Any]]:
         return await self.get(f"/jobs/{job_id}/vertices/{vertex_id}/watermarks")

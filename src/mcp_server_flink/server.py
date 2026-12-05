@@ -32,7 +32,7 @@ from .shaping import (
     summarize_watermarks,
     truncate,
 )
-from .sql import SqlRunner, qualified
+from .sql import SqlError, SqlRunner, qualified
 from .sql_guard import SqlGuardError
 
 P = ParamSpec("P")
@@ -532,17 +532,23 @@ def _register_sql_tools(mcp: MCPServer, runner: SqlRunner, settings: Settings) -
         database: Annotated[
             str | None, Field(description="Defaults to the current database.")
         ] = None,
-        include_views: Annotated[bool, Field(description="Also list views.")] = True,
+        include_views: Annotated[
+            bool, Field(description="Also list which of them are views.")
+        ] = True,
     ) -> dict[str, Any]:
-        """Tables (and views) in a database."""
+        """Tables and views in a database (Flink's SHOW TABLES lists both), and
+        which of them are views."""
         if catalog and not database:
             raise ToolError("give database together with catalog")
         target = f" FROM {qualified(catalog, database)}" if database else ""
         tables = await runner.first_column("SHOW TABLES" + target)
         out: dict[str, Any] = {"catalog": catalog, "database": database, "tables": tables}
         if include_views:
-            views = await runner.first_column("SHOW VIEWS" + target)
-            out["views"] = views
+            try:
+                out["views"] = await runner.first_column("SHOW VIEWS" + target)
+            except SqlError:
+                # Flink 1.x cannot list the views of another database.
+                out["views_note"] = "this Flink version only lists views of the current database"
         return out
 
     @mcp.tool(annotations=READ)

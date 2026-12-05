@@ -400,6 +400,10 @@ async def test_list_tables(fake: FakeGateway, mcp: Session) -> None:
     assert out["tables"] == ["orders"] and out["views"] == ["v"]
     plain = await mcp.call("list_tables", {"include_views": False})
     assert plain["tables"] == ["t1"] and "views" not in plain
+    fake.results["SHOW VIEWS FROM `x`.`y`"] = [httpx.Response(500, json={"errors": ["no"]})]
+    fake.results["SHOW TABLES FROM `x`.`y`"] = single_column("table name", ["a"])
+    old = await mcp.call("list_tables", {"catalog": "x", "database": "y"})
+    assert "views" not in old and "views_note" in old
     with pytest.raises(ToolFailed, match="database together with catalog"):
         await mcp.call("list_tables", {"catalog": "c"})
 
