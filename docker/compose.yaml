@@ -1,0 +1,58 @@
+# A small Flink session cluster for the live tests: one JobManager, one
+# TaskManager and a SQL Gateway. Ports are bound to localhost only.
+#
+#   FLINK_VERSION=2.3.0 docker compose -p flinkmcp -f docker/compose.yaml up -d
+name: flinkmcp
+
+x-flink: &flink
+  image: flink:${FLINK_VERSION:-1.20.5}
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jobmanager
+      rest.address: jobmanager
+      taskmanager.numberOfTaskSlots: 4
+      parallelism.default: 1
+      state.savepoints.dir: file:///savepoints
+      execution.checkpointing.savepoint-dir: file:///savepoints
+      execution.checkpointing.interval: 2s
+      restart-strategy.type: fixed-delay
+      restart-strategy.fixed-delay.attempts: 2
+      restart-strategy.fixed-delay.delay: 1s
+      sql-gateway.endpoint.rest.address: 0.0.0.0
+      sql-gateway.endpoint.rest.port: 8083
+  volumes:
+    - savepoints:/savepoints
+
+services:
+  # The savepoint directory is shared by the JobManager and the TaskManager,
+  # and must be writable by the image's flink user.
+  init:
+    image: flink:${FLINK_VERSION:-1.20.5}
+    user: root
+    entrypoint: ["sh", "-c", "chmod 777 /savepoints"]
+    volumes:
+      - savepoints:/savepoints
+
+  jobmanager:
+    <<: *flink
+    command: jobmanager
+    ports:
+      - "127.0.0.1:${FLINK_REST_PORT:-18081}:8081"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on: [jobmanager]
+
+  sql-gateway:
+    <<: *flink
+    command: ["bin/sql-gateway.sh", "start-foreground"]
+    ports:
+      - "127.0.0.1:${FLINK_GATEWAY_PORT:-18083}:8083"
+    depends_on: [jobmanager]
+
+volumes:
+  savepoints:
