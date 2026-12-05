@@ -1,0 +1,142 @@
+{
+    "jid": "45a6ae070b1afa4a854900a90f2e2f39",
+    "name": "insert-into_default_catalog.default_database.snk",
+    "isStoppable": false,
+    "state": "RUNNING",
+    "job-type": "STREAMING",
+    "start-time": 1796486987382,
+    "end-time": -1,
+    "duration": 677091,
+    "maxParallelism": -1,
+    "now": 1796487664473,
+    "timestamps": {
+        "CANCELLING": 0,
+        "CANCELED": 0,
+        "FAILING": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1796486987382,
+        "RESTARTING": 0,
+        "FAILED": 0,
+        "RUNNING": 1796486987470,
+        "SUSPENDED": 0,
+        "CREATED": 1796486987427,
+        "RECONCILING": 0
+    },
+    "vertices": [
+        {
+            "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+            "slotSharingGroupId": "52faaf80be9e0516e91caaf25851cec5",
+            "name": "Source: src[1] -> Calc[2] -> WatermarkAssigner[3] -> Calc[4]",
+            "maxParallelism": 128,
+            "parallelism": 1,
+            "status": "RUNNING",
+            "start-time": 1796486987587,
+            "end-time": -1,
+            "duration": 676886,
+            "tasks": {
+                "CANCELING": 0,
+                "CANCELED": 0,
+                "FINISHED": 0,
+                "INITIALIZING": 0,
+                "FAILED": 0,
+                "CREATED": 0,
+                "RUNNING": 1,
+                "DEPLOYING": 0,
+                "SCHEDULED": 0,
+                "RECONCILING": 0
+            },
+            "metrics": {
+                "read-bytes": 0,
+                "read-bytes-complete": true,
+                "write-bytes": 8369597,
+                "write-bytes-complete": true,
+                "read-records": 0,
+                "read-records-complete": true,
+                "write-records": 61200,
+                "write-records-complete": true,
+                "accumulated-backpressured-time": 0,
+                "accumulated-idle-time": 0,
+                "accumulated-busy-time": "NaN"
+            }
+        },
+        {
+            "id": "8d96fc510e75de3baf03ef7367db7d42",
+            "slotSharingGroupId": "52faaf80be9e0516e91caaf25851cec5",
+            "name": "snk[5]: Writer",
+            "maxParallelism": 128,
+            "parallelism": 1,
+            "status": "RUNNING",
+            "start-time": 1796486987589,
+            "end-time": -1,
+            "duration": 676884,
+            "tasks": {
+                "CANCELING": 0,
+                "CANCELED": 0,
+                "FINISHED": 0,
+                "INITIALIZING": 0,
+                "FAILED": 0,
+                "CREATED": 0,
+                "RUNNING": 1,
+                "DEPLOYING": 0,
+                "SCHEDULED": 0,
+                "RECONCILING": 0
+            },
+            "metrics": {
+                "read-bytes": 8394955,
+                "read-bytes-complete": true,
+                "write-bytes": 0,
+                "write-bytes-complete": true,
+                "read-records": 61100,
+                "read-records-complete": true,
+                "write-records": 0,
+                "write-records-complete": true,
+                "accumulated-backpressured-time": 0,
+                "accumulated-idle-time": 610354,
+                "accumulated-busy-time": 717.0
+            }
+        }
+    ],
+    "status-counts": {
+        "CANCELING": 0,
+        "CANCELED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "CREATED": 0,
+        "RUNNING": 2,
+        "DEPLOYING": 0,
+        "SCHEDULED": 0,
+        "RECONCILING": 0
+    },
+    "plan": {
+        "jid": "45a6ae070b1afa4a854900a90f2e2f39",
+        "name": "insert-into_default_catalog.default_database.snk",
+        "type": "STREAMING",
+        "nodes": [
+            {
+                "id": "8d96fc510e75de3baf03ef7367db7d42",
+                "parallelism": 1,
+                "operator": "",
+                "operator_strategy": "",
+                "description": "snk[5]: Writer<br/>",
+                "inputs": [
+                    {
+                        "num": 0,
+                        "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+                        "ship_strategy": "FORWARD",
+                        "exchange": "pipelined_bounded"
+                    }
+                ],
+                "optimizer_properties": {}
+            },
+            {
+                "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+                "parallelism": 1,
+                "operator": "",
+                "operator_strategy": "",
+                "description": "[1]:TableSourceScan(table=[[default_catalog, default_database, src]], fields=[id, s])<br/>+- [2]:Calc(select=[id, s, LOCALTIMESTAMP() AS ts])<br/>   +- [3]:WatermarkAssigner(rowtime=[ts], watermark=[(ts - 1000:INTERVAL SECOND)])<br/>      +- [4]:Calc(select=[id, s])<br/>",
+                "optimizer_properties": {}
+            }
+        ]
+    }
+}

@@ -1,0 +1,142 @@
+{
+    "jid": "f3294d73321fb06d4de2fcc1182582d4",
+    "name": "insert-into_default_catalog.default_database.bad_snk",
+    "isStoppable": false,
+    "state": "FAILED",
+    "job-type": "STREAMING",
+    "start-time": 1796487015413,
+    "end-time": 1796487017614,
+    "duration": 2201,
+    "maxParallelism": -1,
+    "now": 1796487664537,
+    "timestamps": {
+        "CANCELLING": 0,
+        "CANCELED": 0,
+        "FAILING": 1796487017603,
+        "FINISHED": 0,
+        "INITIALIZING": 1796487015413,
+        "RESTARTING": 1796487016580,
+        "FAILED": 1796487017614,
+        "RUNNING": 1796487017580,
+        "SUSPENDED": 0,
+        "CREATED": 1796487015416,
+        "RECONCILING": 0
+    },
+    "vertices": [
+        {
+            "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+            "slotSharingGroupId": "a26ea17521641aaf1ba8219ce7ceee83",
+            "name": "Source: bad_src[6] -> Calc[7]",
+            "maxParallelism": 128,
+            "parallelism": 1,
+            "status": "FAILED",
+            "start-time": 1796487017582,
+            "end-time": 1796487017601,
+            "duration": 19,
+            "tasks": {
+                "CANCELING": 0,
+                "CANCELED": 0,
+                "FINISHED": 0,
+                "INITIALIZING": 0,
+                "FAILED": 1,
+                "CREATED": 0,
+                "RUNNING": 0,
+                "DEPLOYING": 0,
+                "SCHEDULED": 0,
+                "RECONCILING": 0
+            },
+            "metrics": {
+                "read-bytes": 0,
+                "read-bytes-complete": true,
+                "write-bytes": 0,
+                "write-bytes-complete": true,
+                "read-records": 0,
+                "read-records-complete": true,
+                "write-records": 0,
+                "write-records-complete": true,
+                "accumulated-backpressured-time": 0,
+                "accumulated-idle-time": 0,
+                "accumulated-busy-time": "NaN"
+            }
+        },
+        {
+            "id": "9dd63673dd41ea021b896d5203f3ba7c",
+            "slotSharingGroupId": "a26ea17521641aaf1ba8219ce7ceee83",
+            "name": "bad_snk[8]: Writer",
+            "maxParallelism": 128,
+            "parallelism": 1,
+            "status": "CANCELED",
+            "start-time": 1796487017583,
+            "end-time": 1796487017613,
+            "duration": 30,
+            "tasks": {
+                "CANCELING": 0,
+                "CANCELED": 1,
+                "FINISHED": 0,
+                "INITIALIZING": 0,
+                "FAILED": 0,
+                "CREATED": 0,
+                "RUNNING": 0,
+                "DEPLOYING": 0,
+                "SCHEDULED": 0,
+                "RECONCILING": 0
+            },
+            "metrics": {
+                "read-bytes": 0,
+                "read-bytes-complete": true,
+                "write-bytes": 0,
+                "write-bytes-complete": true,
+                "read-records": 0,
+                "read-records-complete": true,
+                "write-records": 0,
+                "write-records-complete": true,
+                "accumulated-backpressured-time": 0,
+                "accumulated-idle-time": 9,
+                "accumulated-busy-time": 5.0
+            }
+        }
+    ],
+    "status-counts": {
+        "CANCELING": 0,
+        "CANCELED": 1,
+        "FINISHED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 1,
+        "CREATED": 0,
+        "RUNNING": 0,
+        "DEPLOYING": 0,
+        "SCHEDULED": 0,
+        "RECONCILING": 0
+    },
+    "plan": {
+        "jid": "f3294d73321fb06d4de2fcc1182582d4",
+        "name": "insert-into_default_catalog.default_database.bad_snk",
+        "type": "STREAMING",
+        "nodes": [
+            {
+                "id": "9dd63673dd41ea021b896d5203f3ba7c",
+                "parallelism": 1,
+                "operator": "",
+                "operator_strategy": "",
+                "description": "bad_snk[8]: Writer<br/>",
+                "inputs": [
+                    {
+                        "num": 0,
+                        "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+                        "ship_strategy": "FORWARD",
+                        "exchange": "pipelined_bounded"
+                    }
+                ],
+                "optimizer_properties": {}
+            },
+            {
+                "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+                "parallelism": 1,
+                "operator": "",
+                "operator_strategy": "",
+                "description": "[6]:TableSourceScan(table=[[default_catalog, default_database, bad_src]], fields=[s])<br/>+- [7]:Calc(select=[CAST(s AS INTEGER) AS EXPR$0])<br/>",
+                "optimizer_properties": {}
+            }
+        ]
+    }
+}

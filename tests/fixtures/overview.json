@@ -1,0 +1,11 @@
+{
+    "taskmanagers": 1,
+    "slots-total": 4,
+    "slots-available": 3,
+    "jobs-running": 1,
+    "jobs-finished": 1,
+    "jobs-cancelled": 1,
+    "jobs-failed": 1,
+    "flink-version": "1.20.5",
+    "flink-commit": "0980485"
+}

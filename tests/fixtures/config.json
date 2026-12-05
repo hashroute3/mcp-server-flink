@@ -1,0 +1,13 @@
+{
+    "refresh-interval": 3000,
+    "timezone-name": "Coordinated Universal Time",
+    "timezone-offset": 0,
+    "flink-version": "1.20.5",
+    "flink-revision": "0980485 @ 2026-06-08T09:21:06+02:00",
+    "features": {
+        "web-submit": true,
+        "web-cancel": true,
+        "web-rescale": false,
+        "web-history": false
+    }
+}

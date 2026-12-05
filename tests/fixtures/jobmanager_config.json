@@ -1,0 +1,106 @@
+[
+    {
+        "key": "blob.server.port",
+        "value": "6124"
+    },
+    {
+        "key": "jobmanager.execution.failover-strategy",
+        "value": "region"
+    },
+    {
+        "key": "restart-strategy.type",
+        "value": "fixed-delay"
+    },
+    {
+        "key": "sql-gateway.endpoint.rest.port",
+        "value": "8083"
+    },
+    {
+        "key": "jobmanager.rpc.address",
+        "value": "jobmanager"
+    },
+    {
+        "key": "jobmanager.memory.jvm-overhead.min",
+        "value": "201326592b"
+    },
+    {
+        "key": "state.savepoints.dir",
+        "value": "file:///savepoints"
+    },
+    {
+        "key": "query.server.port",
+        "value": "6125"
+    },
+    {
+        "key": "jobmanager.bind-host",
+        "value": "0.0.0.0"
+    },
+    {
+        "key": "parallelism.default",
+        "value": "1"
+    },
+    {
+        "key": "taskmanager.numberOfTaskSlots",
+        "value": "4"
+    },
+    {
+        "key": "env.java.opts.all",
+        "value": "--add-exports=java.base/sun.net.util=ALL-UNNAMED --add-exports=java.rmi/sun.rmi.registry=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-exports=java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.locks=ALL-UNNAMED"
+    },
+    {
+        "key": "taskmanager.memory.process.size",
+        "value": "1728m"
+    },
+    {
+        "key": "taskmanager.bind-host",
+        "value": "0.0.0.0"
+    },
+    {
+        "key": "sql-gateway.endpoint.rest.address",
+        "value": "0.0.0.0"
+    },
+    {
+        "key": "jobmanager.memory.off-heap.size",
+        "value": "134217728b"
+    },
+    {
+        "key": "restart-strategy.fixed-delay.attempts",
+        "value": "2"
+    },
+    {
+        "key": "jobmanager.memory.process.size",
+        "value": "1600m"
+    },
+    {
+        "key": "web.tmpdir",
+        "value": "/tmp/flink-web-20b43352-5abd-4641-93ec-5896d947bfe8"
+    },
+    {
+        "key": "jobmanager.rpc.port",
+        "value": "6123"
+    },
+    {
+        "key": "execution.checkpointing.interval",
+        "value": "2s"
+    },
+    {
+        "key": "restart-strategy.fixed-delay.delay",
+        "value": "1s"
+    },
+    {
+        "key": "rest.address",
+        "value": "jobmanager"
+    },
+    {
+        "key": "jobmanager.memory.jvm-metaspace.size",
+        "value": "268435456b"
+    },
+    {
+        "key": "jobmanager.memory.heap.size",
+        "value": "1073741824b"
+    },
+    {
+        "key": "jobmanager.memory.jvm-overhead.max",
+        "value": "201326592b"
+    }
+]

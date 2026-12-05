@@ -1,0 +1,92 @@
+{
+    "jobs": [
+        {
+            "jid": "45a6ae070b1afa4a854900a90f2e2f39",
+            "name": "insert-into_default_catalog.default_database.snk",
+            "start-time": 1796486987382,
+            "end-time": -1,
+            "duration": 677028,
+            "state": "RUNNING",
+            "last-modification": 1796486987765,
+            "tasks": {
+                "running": 2,
+                "canceling": 0,
+                "canceled": 0,
+                "total": 2,
+                "created": 0,
+                "scheduled": 0,
+                "deploying": 0,
+                "reconciling": 0,
+                "finished": 0,
+                "initializing": 0,
+                "failed": 0
+            }
+        },
+        {
+            "jid": "53d62e14f1157b6ae2c16e6312138d15",
+            "name": "SELECT 'a\\', 2",
+            "start-time": 1796487126243,
+            "end-time": 1796487126435,
+            "duration": 192,
+            "state": "FINISHED",
+            "last-modification": 1796487126435,
+            "tasks": {
+                "running": 0,
+                "canceling": 0,
+                "canceled": 0,
+                "total": 1,
+                "created": 0,
+                "scheduled": 0,
+                "deploying": 0,
+                "reconciling": 0,
+                "finished": 1,
+                "initializing": 0,
+                "failed": 0
+            }
+        },
+        {
+            "jid": "f3294d73321fb06d4de2fcc1182582d4",
+            "name": "insert-into_default_catalog.default_database.bad_snk",
+            "start-time": 1796487015413,
+            "end-time": 1796487017614,
+            "duration": 2201,
+            "state": "FAILED",
+            "last-modification": 1796487017614,
+            "tasks": {
+                "running": 0,
+                "canceling": 0,
+                "canceled": 1,
+                "total": 2,
+                "created": 0,
+                "scheduled": 0,
+                "deploying": 0,
+                "reconciling": 0,
+                "finished": 0,
+                "initializing": 0,
+                "failed": 1
+            }
+        },
+        {
+            "jid": "5e493a2e2fa188bd70207fcd0708e6d5",
+            "name": "SELECT `src`.`id`, `src`.`s`\nFROM `default_catalog`.`default_database`.`src` AS `src`",
+            "start-time": 1796487015498,
+            "end-time": 1796487019750,
+            "duration": 4252,
+            "state": "CANCELED",
+            "last-modification": 1796487019750,
+            "tasks": {
+                "running": 0,
+                "canceling": 0,
+                "canceled": 1,
+                "total": 1,
+                "created": 0,
+                "scheduled": 0,
+                "deploying": 0,
+                "reconciling": 0,
+                "finished": 0,
+                "initializing": 0,
+                "failed": 0
+            }
+        }
+    ]
+}
