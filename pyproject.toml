@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-server-flink"
+dynamic = ["version"]
+description = "An MCP server for Apache Flink: job diagnostics through the REST API and read-only SQL through the SQL Gateway"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Mahendran Vasagam", email = "mahendran.vasagam@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0,<3", "httpx>=0.27", "pydantic>=2.7"]
+keywords = ["mcp", "model-context-protocol", "flink", "apache-flink", "sql-gateway", "streaming"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://github.com/hashroute3/mcp-server-flink"
+Issues = "https://github.com/hashroute3/mcp-server-flink/issues"
+Changelog = "https://github.com/hashroute3/mcp-server-flink/blob/main/CHANGELOG.md"
+
+[project.scripts]
+mcp-server-flink = "mcp_server_flink.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "respx>=0.21", "ruff>=0.6", "pyright>=1.1.380"]
+
+[tool.hatch.version]
+path = "src/mcp_server_flink/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server_flink"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "S", "ASYNC", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "S105", "S106", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs a running Flink cluster (set FLINK_REST_URL and FLINK_SQL_GATEWAY_URL)"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
