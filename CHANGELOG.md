@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI runs the MCP conformance suite (`scripts/conformance.sh`).
+
 ## 0.1.0 (2026-12-06)
 
 First release.

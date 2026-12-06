@@ -226,6 +226,16 @@ also offers a read-only REST server with a `diagnose_job` tool, multi-cluster
 and Kubernetes discovery, but no SQL Gateway tools. This project combines REST
 diagnostics with guarded SQL access to clusters you run yourself.
 
+## MCP conformance
+
+CI runs the official [MCP conformance suite](https://github.com/modelcontextprotocol/conformance)
+against the server over streamable HTTP (spec version 2025-11-25):
+initialize, session lifecycle, ping, `tools/list`, `resources/list`,
+`prompts/list`, multiple SSE streams and DNS rebinding protection. The other
+scenarios exercise the suite's own fixture tools, prompts and resources
+(`test_image`, `test_prompt_with_arguments` and so on), so they do not apply
+to this server. Run it locally with `scripts/conformance.sh` (needs Node.js).
+
 ## Development
 
 ```bash
@@ -235,6 +245,7 @@ uv run pyright
 uv run pytest                      # unit tests; live tests are skipped
 scripts/live-test.sh               # live tests on Flink 1.20.5 and 2.3.0 in Docker
 scripts/live-test.sh 2.3.0         # one version
+scripts/conformance.sh             # MCP conformance suite (needs Node.js)
 ```
 
 The live cluster runs as the Compose project `flinkmcp` on `127.0.0.1:18081`
