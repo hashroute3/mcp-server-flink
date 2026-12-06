@@ -15,6 +15,7 @@ jobs:
     permissions:
       # Upload the results to code scanning and publish them to the
       # OpenSSF REST API (for the README badge).
+      contents: read
       security-events: write
       id-token: write
     steps:

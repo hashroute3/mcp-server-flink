@@ -1,5 +1,9 @@
 # mcp-server-flink
 
+[![CI](https://github.com/hashroute3/mcp-server-flink/actions/workflows/ci.yml/badge.svg)](https://github.com/hashroute3/mcp-server-flink/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/mcp-server-flink)](https://pypi.org/project/mcp-server-flink/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hashroute3/mcp-server-flink/badge)](https://scorecard.dev/viewer/?uri=github.com/hashroute3/mcp-server-flink)
+
 An MCP server for Apache Flink. It lets an MCP client inspect a self-managed
 Flink cluster through the Flink REST API and query it through the Flink SQL
 Gateway, read-only by default.
