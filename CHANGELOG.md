@@ -3,6 +3,7 @@
 ## Unreleased
 
 - CI runs the MCP conformance suite (`scripts/conformance.sh`).
+- Releases also publish `server.json` to the MCP Registry.
 
 ## 0.1.0 (2026-12-06)
 

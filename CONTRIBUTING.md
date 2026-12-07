@@ -57,4 +57,6 @@ to pass before it is merged.
 The maintainer bumps the version in `src/mcp_server_flink/__init__.py` and
 `server.json`, dates the CHANGELOG entry, and pushes a `vX.Y.Z` tag. The release
 workflow builds the package, publishes it to PyPI through trusted publishing,
-and creates a GitHub release whose files are signed with Sigstore.
+creates a GitHub release whose files are signed with Sigstore, and publishes
+`server.json` to the MCP Registry. The release fails early if the tag, the
+package version and both versions in `server.json` don't all match.

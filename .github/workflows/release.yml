@@ -26,9 +26,9 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match the package version ${version}"
             exit 1
           fi
-          server_json=$(python -c "import json; print(json.load(open('server.json'))['version'])")
-          if [ "${server_json}" != "${version}" ]; then
-            echo "server.json version ${server_json} does not match ${version}"
+          server_json=$(python -c "import json; d = json.load(open('server.json')); print(d['version'], d['packages'][0]['version'])")
+          if [ "${server_json}" != "${version} ${version}" ]; then
+            echo "server.json versions (${server_json}) do not match ${version}"
             exit 1
           fi
       - run: pip install build
@@ -75,3 +75,49 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+
+  mcp-registry:
+    # Publishes server.json to the official MCP Registry once the package is
+    # on PyPI. The registry trusts this workflow's GitHub OIDC identity for the
+    # io.github.hashroute3/ namespace, so no token is stored.
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.23
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Log in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+      # The registry checks the mcp-name line in the PyPI description, so wait
+      # until PyPI serves the new version before publishing.
+      - name: Publish server.json
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          package=$(python3 -c "import json; print(json.load(open('server.json'))['packages'][0]['identifier'])")
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent "https://pypi.org/pypi/${package}/${version}/json" >/dev/null; then
+              break
+            fi
+            echo "Waiting for ${package} ${version} on PyPI (${attempt}/20)"
+            sleep 15
+          done
+          ./mcp-publisher publish
