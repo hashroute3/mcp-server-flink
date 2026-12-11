@@ -36,6 +36,19 @@ pip install mcp-server-flink       # or install it
 The server needs network access to the JobManager's REST port (8081 by
 default) and, for the SQL tools, to a running SQL Gateway (8083 by default).
 
+### Docker
+
+```bash
+docker build -t mcp-server-flink .
+docker run -i --rm \
+  -e FLINK_REST_URL=http://host.docker.internal:8081 \
+  -e FLINK_SQL_GATEWAY_URL=http://host.docker.internal:8083 \
+  mcp-server-flink
+```
+
+The image runs the server over stdio as a non-root user. Use
+`host.docker.internal` to reach a Flink cluster on the host machine.
+
 ## Configure your MCP client
 
 Most MCP clients accept a JSON block like this one (in Cursor it goes in

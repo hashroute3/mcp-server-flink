@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+dist
+build
+docker
+scripts
+tests
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+*.iml
